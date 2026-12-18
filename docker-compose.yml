@@ -95,8 +95,8 @@ services:
       redis:
         condition: service_healthy
     restart: unless-stopped
-    mem_limit: 1300M
-    memswap_limit: 1300M
+    mem_limit: 1800M
+    memswap_limit: 1800M
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
       interval: 10s
@@ -120,8 +120,8 @@ services:
       backend-db-init:
         condition: service_completed_successfully
     restart: unless-stopped
-    mem_limit: 1000M
-    memswap_limit: 1000M
+    mem_limit: 1200M
+    memswap_limit: 1200M
 
   service:
     build:
@@ -136,8 +136,8 @@ services:
       backend:
         condition: service_healthy
     restart: unless-stopped
-    mem_limit: 900M
-    memswap_limit: 900M
+    mem_limit: 1200M
+    memswap_limit: 1200M
     expose:
       - "8000"
     healthcheck:
