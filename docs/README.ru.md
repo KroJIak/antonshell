@@ -202,7 +202,7 @@ flowchart LR
 
 Backend — единственная точка API: оба браузерных клиента общаются только с ним, а парсер получает задачи и runtime-реестр источников через внутренний API с общим токеном. Базой данных владеет backend, миграции Alembic накатываются до старта сервисов. Публичные и админские маршруты разделены; публичная OpenAPI-схема отдаёт только эндпоинты витрины.
 
-Подробности — в [docs/ARCHITECTURE.md](./ARCHITECTURE.md).
+Подробности — в [ARCHITECTURE.md](./ARCHITECTURE.md).
 
 ## Модули
 
@@ -241,7 +241,7 @@ LICENSE                   проприетарная лицензия
 - **Эксплуатация** — watchdog перезапускает backend до перезагрузки хоста; ежедневные бэкапы включают логический дамп и физическую копию тома с контрольными суммами; шаблоны hardening санитизированы для публикации.
 - **Деплой** — Dokploy деплоит только `main`; прод-трафик маршрутизирует Traefik с TLS Let's Encrypt.
 
-См. [docs/AUTH.md](./AUTH.md), [docs/DEPLOYMENT.md](./DEPLOYMENT.md) и [docs/OPERATIONS.md](./OPERATIONS.md).
+См. [AUTH.md](./AUTH.md), [DEPLOYMENT.md](./DEPLOYMENT.md) и [OPERATIONS.md](./OPERATIONS.md).
 
 ## Деплой
 
@@ -254,7 +254,7 @@ LICENSE                   проприетарная лицензия
 
 Перед миграциями данные прода бэкапятся: `pg_dump -Fc`, архивы томов (`postgres_data`, `redis_data`, `backend_uploads`), снимки окружения/compose и SHA-256 контрольные суммы.
 
-См. [docs/DEPLOYMENT.md](./DEPLOYMENT.md) — контракт окружения и процедуру миграции.
+См. [DEPLOYMENT.md](./DEPLOYMENT.md) — контракт окружения и процедуру миграции.
 
 ## Контекст
 
