@@ -1,24 +1,28 @@
-# Файлы эксплуатации витрины
+# Operations templates
 
-Здесь лежат настройки устойчивости сервера, которые устанавливаются на хост
-вручную: сам Docker и Compose их не разворачивают.
+This directory contains host-level hardening and maintenance templates. Docker
+Compose does not deploy them; install them manually on the server.
 
-| Файл | Куда на хосте | Что делает |
-|------|----------------|------------|
-| `site-watchdog.sh` | `/usr/local/bin/site-watchdog.sh` | проверяет бэкенд, перезапускает контейнер, затем перезагружает хост |
-| `systemd/site-watchdog.service` | `/etc/systemd/system/` | запуск проверки |
-| `systemd/site-watchdog.timer` | `/etc/systemd/system/` | таймер: проверка раз в минуту |
-| `systemd/docker-prune.service` | `/etc/systemd/system/` | очистка неиспользуемых образов, сборок и томов |
-| `systemd/docker-prune.timer` | `/etc/systemd/system/` | таймер: очистка раз в сутки |
-| `systemd/10-docker-limits.conf` | `/etc/systemd/system/docker.service.d/` | лимиты памяти самого Docker и запрет свопа |
-| `ssh/98-wardrobe-resilience.conf` | `/etc/ssh/sshd_config.d/` | запас под сканирование порта 22 |
-| `fail2ban/dokploy-sshd.local` | `/etc/fail2ban/jail.d/` | jail sshd: полчаса бана, пять попыток, админ-IP вне бана |
-| `fail2ban/sshd-wardrobe.local` | `/etc/fail2ban/filter.d/` | бан только за перебор логинов, обрыв соединения не считается |
-| `backup_db.sh` | `/usr/local/bin/backup_db.sh` | бэкап БД: логическая копия и копия тома |
-| `systemd/backup-db.service` | `/etc/systemd/system/` | запуск бэкапа |
-| `systemd/backup-db.timer` | `/etc/systemd/system/` | таймер: бэкап раз в сутки |
+| File | Host path | Purpose |
+|------|-----------|---------|
+| `site-watchdog.sh` | `/usr/local/bin/site-watchdog.sh` | checks the backend, restarts its container, then reboots the host |
+| `systemd/site-watchdog.service` | `/etc/systemd/system/` | runs the watchdog check |
+| `systemd/site-watchdog.timer` | `/etc/systemd/system/` | timer: one check per minute |
+| `systemd/docker-prune.service` | `/etc/systemd/system/` | removes unused images, builds and volumes |
+| `systemd/docker-prune.timer` | `/etc/systemd/system/` | timer: cleanup once a day |
+| `systemd/10-docker-limits.conf` | `/etc/systemd/system/docker.service.d/` | Docker memory limits and swap disabled |
+| `ssh/98-antonshell-resilience.conf` | `/etc/ssh/sshd_config.d/` | headroom for port scans on port 22 |
+| `fail2ban/dokploy-sshd.local` | `/etc/fail2ban/jail.d/` | sshd jail: 30 min ban, 5 attempts |
+| `fail2ban/sshd-antonshell.local` | `/etc/fail2ban/filter.d/` | bans only login brute force, not connection drops |
+| `backup_db.sh` | `/usr/local/bin/backup_db.sh` | database backup: logical dump and volume copy |
+| `systemd/backup-db.service` | `/etc/systemd/system/` | runs the backup |
+| `systemd/backup-db.timer` | `/etc/systemd/system/` | timer: backup once a day |
 
-## Установка
+Container names and paths in the scripts are environment-overridable
+(`PG_CONTAINER`, `PG_USER`, `PG_DB`, `BACKUP_DIR`, `BACKEND_CONTAINER`).
+Set them for the actual deployment instead of editing the templates.
+
+## Install
 
 ```bash
 install -m 0755 site-watchdog.sh /usr/local/bin/site-watchdog.sh
@@ -31,24 +35,25 @@ install -m 0644 systemd/10-docker-limits.conf /etc/systemd/system/docker.service
 
 systemctl daemon-reload
 systemctl enable --now site-watchdog.timer docker-prune.timer
-systemctl restart docker   # применяет лимиты демона, контейнеры перезапустятся
+systemctl restart docker
 ```
 
-Настройки доступа по SSH и бана переборщиков ставятся отдельно: на хосте
-уже есть drop-in от Dokploy, поэтому свой файл добавляется рядом и
-перезагружает только sshd, не обрывая активные сессии.
+SSH hardening and fail2ban are installed separately. Keep the existing
+Dokploy drop-in next to the new file and reload sshd without dropping active
+sessions.
 
 ```bash
-install -m 0644 ssh/98-wardrobe-resilience.conf /etc/ssh/sshd_config.d/98-wardrobe-resilience.conf
+install -m 0644 ssh/98-antonshell-resilience.conf /etc/ssh/sshd_config.d/98-antonshell-resilience.conf
 sshd -t && systemctl reload ssh
 
-install -m 0644 fail2ban/sshd-wardrobe.local /etc/fail2ban/filter.d/sshd-wardrobe.local
+install -m 0644 fail2ban/sshd-antonshell.local /etc/fail2ban/filter.d/sshd-antonshell.local
 install -m 0644 fail2ban/dokploy-sshd.local /etc/fail2ban/jail.d/dokploy-sshd.local
 fail2ban-client reload
 ```
 
-Бэкап базы ставится отдельно: скрипт снимает копию сам, а таймер запускает
-её раз в сутки и хранит две недели истории.
+The backup script writes a logical `pg_dump` and a physical volume archive to
+`BACKUP_DIR` (default `/var/backups/antonshell`) and keeps two weeks of
+history.
 
 ```bash
 install -m 0755 backup_db.sh /usr/local/bin/backup_db.sh
@@ -58,17 +63,11 @@ systemctl daemon-reload
 systemctl enable --now backup-db.timer
 ```
 
-Копии складываются в `/var/backups/wardrobe`: логическая (`pg_dump`) и
-физическая (`pg_basebackup`) — обе согласованные и снимаются без остановки
-витрины.
-
-## Проверка
+## Check
 
 ```bash
-systemctl list-timers | grep -E "site-watchdog|docker-prune"
-/usr/local/bin/site-watchdog.sh; echo $?   # 0 — витрина отвечает
-cat /var/lib/site-watchdog/failures        # счётчик неудачных проверок
+systemctl list-timers | grep -E "site-watchdog|docker-prune|backup-db"
+/usr/local/bin/site-watchdog.sh; echo $?   # 0 means the backend answers
+cat /var/lib/site-watchdog/failures        # failed check counter
 tail -f /var/log/site-watchdog.log
 ```
-
-Подробности и обоснование: `docs/infra-design/04-server-resilience.md`.

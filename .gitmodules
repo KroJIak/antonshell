@@ -1,9 +1,9 @@
 [submodule "backend"]
 	path = backend
-	url = https://github.com/KroJIak-modules/wardrobe-parser-backend.git
+	url = https://github.com/KroJIak-modules/antonshell-backend.git
 [submodule "frontend"]
 	path = frontend
-	url = https://github.com/KroJIak-modules/wardrobe-parser-frontend.git
+	url = https://github.com/KroJIak-modules/antonshell-frontend.git
 [submodule "service"]
 	path = service
-	url = https://github.com/KroJIak-modules/wardrobe-parser-service.git
+	url = https://github.com/KroJIak-modules/antonshell-service.git

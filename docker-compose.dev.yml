@@ -1,0 +1,40 @@
+# Local development stack. Production never uses this file:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+#
+# It publishes the services on localhost and adds Adminer. The base file keeps
+# the database and internal services on the compose network only.
+
+services:
+  postgres:
+    ports:
+      - "127.0.0.1:${POSTGRES_EXTERNAL_PORT:-10540}:5432"
+
+  backend:
+    ports:
+      - "127.0.0.1:${BACKEND_EXTERNAL_PORT:-10510}:8000"
+
+  service:
+    ports:
+      - "127.0.0.1:${SERVICE_EXTERNAL_PORT:-10520}:8000"
+    volumes:
+      - ./service/config:/app/config
+
+  frontend-site:
+    ports:
+      - "127.0.0.1:${SITE_FRONTEND_EXTERNAL_PORT:-10530}:80"
+
+  frontend-admin:
+    ports:
+      - "127.0.0.1:${ADMIN_FRONTEND_EXTERNAL_PORT:-10531}:80"
+
+  db-admin:
+    image: adminer:4
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres
+    ports:
+      - "127.0.0.1:${DB_ADMIN_EXTERNAL_PORT:-10550}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
