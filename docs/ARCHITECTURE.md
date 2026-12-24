@@ -51,8 +51,8 @@ implementation lives in three private submodules:
   browser runner, weight/description enrichment, sync/probe job execution and
   event streaming.
 
-The root repository owns the compose topology, environment contract, public
-documentation, operations templates and README assets.
+The root repository owns the compose topology, environment contract and public
+documentation.
 
 ## Key design decisions
 
@@ -65,14 +65,10 @@ documentation, operations templates and README assets.
 - **Two frontend targets, one codebase.** Storefront and admin share the React
   stack and build tooling, but are built and deployed independently with
   separate nginx configs.
-- **Explicit public/private split.** Public API routes are separated from
-  admin routes; the public OpenAPI schema exposes only storefront endpoints.
 - **Layered catalog model.** Source listings, catalog products, manual
   presentation, pricing overrides and display images are separate layers, so
   sync does not overwrite manual work.
-- **Bounded runtime resources.** Compose sets memory limits for every service;
-  Redis-backed rate limiting protects login; image proxy limits size, timeout
-  and rate.
+- **Bounded runtime resources.** Compose sets memory limits for every service.
 
 ## Data flow
 
@@ -86,17 +82,5 @@ documentation, operations templates and README assets.
 5. Storefront reads the curated catalog through public `/api/v1/site/*`
    endpoints (with optional site password gate).
 
-## Security boundaries
-
-- Admin session cookies are HttpOnly, SameSite=Lax and Secure in production;
-  access/refresh tokens are HMAC-signed.
-- Permission scopes map one admin screen to read/edit rights; superadmin gets
-  all rights.
-- Login attempts are rate-limited in Redis.
-- CORS origins are configured explicitly.
-- Uploaded media is validated and stored under the backend uploads volume;
-  storefront images are served through the same-origin backend proxy.
-- Antilopay callbacks are verified with the configured public key.
-
-See [AUTH.md](./AUTH.md), [API.md](./API.md), [DATA-MODEL.md](./DATA-MODEL.md)
-and [DEPLOYMENT.md](./DEPLOYMENT.md).
+See [API.md](./API.md), [DATA-MODEL.md](./DATA-MODEL.md) and
+[DEPLOYMENT.md](./DEPLOYMENT.md).

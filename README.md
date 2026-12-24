@@ -28,13 +28,12 @@
   <a href="#features">Features</a> •
   <a href="#architecture">Architecture</a> •
   <a href="#modules">Modules</a> •
-  <a href="#security--reliability">Security</a> •
-  <a href="#deployment">Deployment</a> •
+  <a href="#live-product">Live product</a> •
   <a href="#context">Context</a>
 </p>
 
 > [!NOTE]
-> Commercial project built to order. The source code lives in private modules; this public repository is the product and engineering showcase published with the customer's permission.
+> Commercial project built to order. The source code lives in private modules; this public repository is the product and engineering showcase.
 
 <div align="center">
 <table align="center">
@@ -46,7 +45,6 @@
     <td align="center"><strong>10</strong><br>admin sections</td>
   </tr>
 </table>
-<p><sub>Production snapshot, December 2026.</sub></p>
 </div>
 
 ## What it is
@@ -64,10 +62,12 @@ The platform covers the whole path:
 
 ## Gallery
 
+<p align="center"><sub>Storefront</sub></p>
+
 <table>
   <tr>
     <td colspan="2">
-      <img src="./docs/readme-assets/site-home.png" alt="Anton Shell storefront home page" width="100%">
+      <img src="./docs/assets/site-home.png" alt="Anton Shell storefront home page" width="100%">
     </td>
   </tr>
   <tr>
@@ -75,10 +75,10 @@ The platform covers the whole path:
   </tr>
   <tr>
     <td>
-      <img src="./docs/readme-assets/site-catalog.png" alt="Storefront catalog with filters" width="100%">
+      <img src="./docs/assets/site-catalog.png" alt="Storefront catalog with filters" width="100%">
     </td>
     <td>
-      <img src="./docs/readme-assets/site-product.png" alt="Storefront product card" width="100%">
+      <img src="./docs/assets/site-product.png" alt="Storefront product card" width="100%">
     </td>
   </tr>
   <tr>
@@ -87,10 +87,10 @@ The platform covers the whole path:
   </tr>
   <tr>
     <td>
-      <img src="./docs/readme-assets/site-designers.png" alt="Storefront designers directory" width="100%">
+      <img src="./docs/assets/site-designers.png" alt="Storefront designers directory" width="100%">
     </td>
     <td>
-      <img src="./docs/readme-assets/site-cart.png" alt="Storefront cart" width="100%">
+      <img src="./docs/assets/site-cart.png" alt="Storefront cart" width="100%">
     </td>
   </tr>
   <tr>
@@ -98,60 +98,65 @@ The platform covers the whole path:
     <td align="center">Cart with live quote calculation</td>
   </tr>
   <tr>
-    <td>
-      <img src="./docs/readme-assets/site-about.png" alt="Storefront about page" width="100%">
-    </td>
-    <td>
-      <img src="./docs/readme-assets/admin-products.png" alt="Admin products list" width="100%">
-    </td>
-  </tr>
-  <tr>
-    <td align="center">About page with editable content</td>
-    <td align="center">Admin products: table/grid views, filters, bulk actions and NEW/AGAIN badges</td>
-  </tr>
-  <tr>
-    <td>
-      <img src="./docs/readme-assets/admin-product-card.png" alt="Admin product card" width="100%">
-    </td>
-    <td>
-      <img src="./docs/readme-assets/admin-sources.png" alt="Admin sources and sync" width="100%">
-    </td>
-  </tr>
-  <tr>
-    <td align="center">Product editor: manual presentation, price, weight, variants and images</td>
-    <td align="center">Sources: registry, sync controls, per-source display policy and health</td>
-  </tr>
-  <tr>
-    <td>
-      <img src="./docs/readme-assets/admin-dedup.png" alt="Admin deduplication" width="100%">
-    </td>
-    <td>
-      <img src="./docs/readme-assets/admin-designers.png" alt="Admin designers and brands" width="100%">
-    </td>
-  </tr>
-  <tr>
-    <td align="center">Deduplication: candidate pairs, scores, merge/reject and decision history</td>
-    <td align="center">Designers: source brand mapping, merging, renaming and visibility</td>
-  </tr>
-  <tr>
-    <td>
-      <img src="./docs/readme-assets/admin-pricing.png" alt="Admin pricing settings" width="100%">
-    </td>
-    <td>
-      <img src="./docs/readme-assets/admin-weight.png" alt="Admin weight rules" width="100%">
-    </td>
-  </tr>
-  <tr>
-    <td align="center">Pricing: formula, rates, suppliers and shipping rate tables</td>
-    <td align="center">Weight: keyword rules, missing weights and recalculation</td>
-  </tr>
-  <tr>
     <td colspan="2">
-      <img src="./docs/readme-assets/admin-content.png" alt="Admin content and showcase settings" width="100%">
+      <img src="./docs/assets/site-about.png" alt="Storefront about page" width="100%">
     </td>
   </tr>
   <tr>
-    <td colspan="2" align="center">Content and showcase: hero, carousel, notifications, about, questions and site access</td>
+    <td colspan="2" align="center">About page with editable content</td>
+  </tr>
+</table>
+
+<p align="center"><sub>Admin panel</sub></p>
+
+<table>
+  <tr>
+    <td>
+      <img src="./docs/assets/admin-products.png" alt="Admin products list" width="100%">
+    </td>
+    <td>
+      <img src="./docs/assets/admin-product-card.png" alt="Admin product card" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">Admin products: table/grid views, filters, bulk actions and NEW/AGAIN badges</td>
+    <td align="center">Product editor: manual presentation, price, weight, variants and images</td>
+  </tr>
+  <tr>
+    <td>
+      <img src="./docs/assets/admin-sources.png" alt="Admin sources and sync" width="100%">
+    </td>
+    <td>
+      <img src="./docs/assets/admin-dedup.png" alt="Admin deduplication" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">Sources: registry, sync controls, per-source display policy and health</td>
+    <td align="center">Deduplication: candidate pairs, scores, merge/reject and decision history</td>
+  </tr>
+  <tr>
+    <td>
+      <img src="./docs/assets/admin-designers.png" alt="Admin designers and brands" width="100%">
+    </td>
+    <td>
+      <img src="./docs/assets/admin-pricing.png" alt="Admin pricing settings" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">Designers: source brand mapping, merging, renaming and visibility</td>
+    <td align="center">Pricing: formula, rates, suppliers and shipping rate tables</td>
+  </tr>
+  <tr>
+    <td>
+      <img src="./docs/assets/admin-weight.png" alt="Admin weight rules" width="100%">
+    </td>
+    <td>
+      <img src="./docs/assets/admin-content.png" alt="Admin content and showcase settings" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">Weight: keyword rules, missing weights and recalculation</td>
+    <td align="center">Content and showcase: hero, carousel, notifications, about, questions and site access</td>
   </tr>
 </table>
 
@@ -171,7 +176,7 @@ The platform covers the whole path:
   <tr>
     <td width="33%"><strong>Deduplication</strong><br>Candidate scoring with designer, title, price, handle and SKU signals; merge/reject decisions, decision history and undo; merged products keep source lineage.</td>
     <td width="33%"><strong>Pricing</strong><br>Configurable RUB formula with Bybit rate refresh, supplier shipping brackets, customs threshold/duty/processing, payment fee, tax, markup, service surcharge and rounding.</td>
-    <td width="33%"><strong>Operations</strong><br>Docker Compose dev/prod topology, Dokploy deployment from `main`, health checks, memory limits, watchdog, fail2ban/sshd templates and verified backups.</td>
+    <td width="33%"><strong>Runtime</strong><br>Docker Compose dev/prod topology, health checks, memory limits and isolated services.</td>
   </tr>
 </table>
 
@@ -197,16 +202,14 @@ flowchart LR
 | Backend API | FastAPI, Pydantic, SQLAlchemy, Alembic |
 | Parser runtime | FastAPI, Python, Node.js, Chromium, Xvfb |
 | Data and cache | PostgreSQL 15, Redis 7 |
-| Runtime | Docker Compose, Dokploy, Traefik, Let's Encrypt |
+| Runtime | Docker Compose, reverse proxy, TLS |
 | Payments | Antilopay payment links and callback verification |
 
-The backend is the single API authority: both browser clients talk only to it, and the parser service receives jobs and the runtime source registry through an internal API authenticated with a shared token. The database is owned by the backend and migrated by Alembic before services start. Public and admin routes are separated; the public OpenAPI schema exposes only storefront endpoints.
-
-See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) for the full runtime model, data flows and security boundaries.
+See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) for the full runtime model and data flows.
 
 ## Modules
 
-The implementation is split into three private repositories. This public root repository keeps the compose topology, documentation, operations templates and README assets.
+The implementation is split into three private repositories. This public root repository keeps the compose topology and documentation.
 
 <table>
   <tr>
@@ -219,47 +222,22 @@ The implementation is split into three private repositories. This public root re
 The public root contains:
 
 ```text
-docker-compose.yml        production-safe base (used by Dokploy)
+docker-compose.yml        production-safe base
 docker-compose.dev.yml    local ports, Adminer and dev mounts
 docker-compose.prod.yml   manual production guard and required secrets
-docs/                     architecture, data model, API, auth, deployment, operations
-ops/                      host-level watchdog, backup, fail2ban and systemd templates
-docs/assets/              README banners
-docs/readme-assets/       production screenshots
+docs/                     architecture, data model, API, deployment
+docs/assets/              README banner and production screenshots
 LICENSE                   proprietary license
 ```
 
-## Security & reliability
+## Live product
 
-- **Admin auth** — HMAC-signed access/refresh tokens in HttpOnly, SameSite=Lax cookies; Secure cookies enabled in production.
-- **RBAC** — one admin screen maps to read/edit permissions; superadmin has all rights; edit cannot be granted without read.
-- **Rate limiting** — Redis-backed login throttling; Redis failures are logged and fail open.
-- **Site access** — optional storefront password gate with its own HttpOnly cookie.
-- **Media** — upload validation and size limits; storefront images are served through the backend image proxy with timeout, byte and rate limits.
-- **Payments** — Antilopay callback verification with the configured public key.
-- **Runtime** — every compose service has memory limits and restart policies; health checks cover backend, parser and frontends.
-- **Operations** — watchdog restarts the backend before rebooting the host; daily backups include logical dump and physical volume copy with checksums; host hardening templates are sanitized for public use.
-- **Deployment** — Dokploy deploys only `main`; production traffic is routed by Traefik with Let's Encrypt TLS.
+The product is live at [antonshell.com](https://antonshell.com). Browse the catalog, explore the collections and place an order if you like.
 
-See [docs/AUTH.md](./docs/AUTH.md), [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md) and [docs/OPERATIONS.md](./docs/OPERATIONS.md).
-
-## Deployment
-
-The platform runs in production on Docker Compose behind Dokploy and Traefik:
-
-- Storefront: [antonshell.com](https://antonshell.com)
-- Admin panel: [admin.antonshell.com](https://admin.antonshell.com)
-
-The base `docker-compose.yml` is production-safe and has no published host ports. Local development uses `docker-compose.yml` + `docker-compose.dev.yml`; manual production runs use `docker-compose.yml` + `docker-compose.prod.yml` with required secrets. Dokploy clones the public root repository and its private submodules from the `main` branch.
-
-Production data is backed up before migrations: `pg_dump -Fc`, volume archives (`postgres_data`, `redis_data`, `backend_uploads`), environment/compose snapshots and SHA-256 checksums.
-
-See [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md) for the environment contract and migration procedure.
+See [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md) for local setup and environment notes.
 
 ## Context
 
-This is a commercial project built to order for the **Anton Shell** brand. The product, source code and brand materials belong to the customer; the public showcase is published with the customer's permission. The developer retains authorship of the work and the right to demonstrate it in a portfolio.
+This is a commercial project built to order for the **Anton Shell** brand. The product, source code and brand materials belong to the customer. The developer retains authorship of the work and the right to demonstrate it in a portfolio.
 
-The customer's legal name and contacts are not disclosed.
-
-Built by [KroJIak](https://github.com/KroJIak).
+Built by [KroJIak](https://github.com/KroJIak)

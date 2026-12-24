@@ -7,8 +7,7 @@ same-origin requests through their nginx container, which proxies `/api/` to
 ## Conventions
 
 - JSON request/response bodies use `snake_case`.
-- Admin routes require an authenticated session and a permission scope; see
-  [AUTH.md](./AUTH.md).
+- Admin routes require an authenticated session and a permission scope.
 - Storefront routes under `/site/*` are public, except catalog/content routes
   guarded by the optional site password gate (`require_site_access`).
 - Public OpenAPI schema: `GET /api/openapi/public.json`;

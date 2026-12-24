@@ -2,9 +2,9 @@
 #
 #   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 #
-# Dokploy deploys the base docker-compose.yml with its environment. This file
-# is the guard for manual production runs: it refuses to start with missing
-# secrets and keeps secure cookies enabled.
+# The base docker-compose.yml runs with its environment. This file is the guard
+# for manual production runs: it refuses to start with missing secrets and
+# keeps secure cookies enabled.
 
 services:
   postgres:

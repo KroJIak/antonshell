@@ -89,8 +89,7 @@ and marks input products as `merged`.
 
 - `sync_jobs`, `sync_job_source_runs`, `sync_applied_batches` — sync job
   orchestration, per-source results and idempotent event application.
-- `admin_role`, `admin_user` — roles, permissions, active state and password
-  hashes.
+- `admin_role`, `admin_user` — roles, permissions and active state.
 - `admin_ui_settings` — admin UI/runtime settings, including auto-sync state.
 - `admin_payment` — payment/order links created through Antilopay.
 

@@ -28,13 +28,12 @@
   <a href="#функционал">Функционал</a> •
   <a href="#архитектура">Архитектура</a> •
   <a href="#модули">Модули</a> •
-  <a href="#безопасность-и-надёжность">Безопасность</a> •
-  <a href="#деплой">Деплой</a> •
+  <a href="#живой-продукт">Живой продукт</a> •
   <a href="#контекст">Контекст</a>
 </p>
 
 > [!NOTE]
-> Коммерческий проект, выполненный на заказ. Исходный код находится в приватных модулях; этот публичный репозиторий — продуктовая и инженерная витрина проекта, опубликованная с разрешения заказчика.
+> Коммерческий проект, выполненный на заказ. Исходный код находится в приватных модулях; этот публичный репозиторий — продуктовая и инженерная витрина проекта.
 
 <div align="center">
 <table align="center">
@@ -46,7 +45,6 @@
     <td align="center"><strong>10</strong><br>разделов админки</td>
   </tr>
 </table>
-<p><sub>Снимок продакшена, декабрь 2026.</sub></p>
 </div>
 
 ## Что это
@@ -64,10 +62,12 @@
 
 ## Галерея
 
+<p align="center"><sub>Витрина</sub></p>
+
 <table>
   <tr>
     <td colspan="2">
-      <img src="./readme-assets/site-home.png" alt="Главная страница витрины Anton Shell" width="100%">
+      <img src="./assets/site-home.png" alt="Главная страница витрины Anton Shell" width="100%">
     </td>
   </tr>
   <tr>
@@ -75,10 +75,10 @@
   </tr>
   <tr>
     <td>
-      <img src="./readme-assets/site-catalog.png" alt="Каталог витрины с фильтрами" width="100%">
+      <img src="./assets/site-catalog.png" alt="Каталог витрины с фильтрами" width="100%">
     </td>
     <td>
-      <img src="./readme-assets/site-product.png" alt="Карточка товара на витрине" width="100%">
+      <img src="./assets/site-product.png" alt="Карточка товара на витрине" width="100%">
     </td>
   </tr>
   <tr>
@@ -87,10 +87,10 @@
   </tr>
   <tr>
     <td>
-      <img src="./readme-assets/site-designers.png" alt="Каталог дизайнеров на витрине" width="100%">
+      <img src="./assets/site-designers.png" alt="Каталог дизайнеров на витрине" width="100%">
     </td>
     <td>
-      <img src="./readme-assets/site-cart.png" alt="Корзина на витрине" width="100%">
+      <img src="./assets/site-cart.png" alt="Корзина на витрине" width="100%">
     </td>
   </tr>
   <tr>
@@ -98,60 +98,65 @@
     <td align="center">Корзина с расчётом стоимости</td>
   </tr>
   <tr>
-    <td>
-      <img src="./readme-assets/site-about.png" alt="Страница «Обо мне»" width="100%">
-    </td>
-    <td>
-      <img src="./readme-assets/admin-products.png" alt="Список товаров в админке" width="100%">
-    </td>
-  </tr>
-  <tr>
-    <td align="center">Страница «Обо мне» с редактируемым контентом</td>
-    <td align="center">Товары в админке: таблица/сетка, фильтры, массовые действия и бейджи NEW/AGAIN</td>
-  </tr>
-  <tr>
-    <td>
-      <img src="./readme-assets/admin-product-card.png" alt="Карточка товара в админке" width="100%">
-    </td>
-    <td>
-      <img src="./readme-assets/admin-sources.png" alt="Источники и синхронизация в админке" width="100%">
-    </td>
-  </tr>
-  <tr>
-    <td align="center">Редактор товара: ручное представление, цена, вес, варианты и изображения</td>
-    <td align="center">Источники: реестр, управление синхронизацией, политика отображения и здоровье</td>
-  </tr>
-  <tr>
-    <td>
-      <img src="./readme-assets/admin-dedup.png" alt="Дедупликация в админке" width="100%">
-    </td>
-    <td>
-      <img src="./readme-assets/admin-designers.png" alt="Дизайнеры и бренды в админке" width="100%">
-    </td>
-  </tr>
-  <tr>
-    <td align="center">Дедупликация: пары кандидатов, оценки, merge/reject и история решений</td>
-    <td align="center">Дизайнеры: маппинг брендов источников, объединение, переименование и видимость</td>
-  </tr>
-  <tr>
-    <td>
-      <img src="./readme-assets/admin-pricing.png" alt="Ценообразование в админке" width="100%">
-    </td>
-    <td>
-      <img src="./readme-assets/admin-weight.png" alt="Правила веса в админке" width="100%">
-    </td>
-  </tr>
-  <tr>
-    <td align="center">Цены: формула, курсы, поставщики и таблицы тарифов доставки</td>
-    <td align="center">Вес: правила по ключевым словам, отсутствующий вес и пересчёт</td>
-  </tr>
-  <tr>
     <td colspan="2">
-      <img src="./readme-assets/admin-content.png" alt="Контент и витрина в админке" width="100%">
+      <img src="./assets/site-about.png" alt="Страница «Обо мне»" width="100%">
     </td>
   </tr>
   <tr>
-    <td colspan="2" align="center">Контент и витрина: hero, карусель, уведомления, «Обо мне», вопросы и доступ к сайту</td>
+    <td colspan="2" align="center">Страница «Обо мне» с редактируемым контентом</td>
+  </tr>
+</table>
+
+<p align="center"><sub>Админ-панель</sub></p>
+
+<table>
+  <tr>
+    <td>
+      <img src="./assets/admin-products.png" alt="Список товаров в админке" width="100%">
+    </td>
+    <td>
+      <img src="./assets/admin-product-card.png" alt="Карточка товара в админке" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">Товары в админке: таблица/сетка, фильтры, массовые действия и бейджи NEW/AGAIN</td>
+    <td align="center">Редактор товара: ручное представление, цена, вес, варианты и изображения</td>
+  </tr>
+  <tr>
+    <td>
+      <img src="./assets/admin-sources.png" alt="Источники и синхронизация в админке" width="100%">
+    </td>
+    <td>
+      <img src="./assets/admin-dedup.png" alt="Дедупликация в админке" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">Источники: реестр, управление синхронизацией, политика отображения и здоровье</td>
+    <td align="center">Дедупликация: пары кандидатов, оценки, merge/reject и история решений</td>
+  </tr>
+  <tr>
+    <td>
+      <img src="./assets/admin-designers.png" alt="Дизайнеры и бренды в админке" width="100%">
+    </td>
+    <td>
+      <img src="./assets/admin-pricing.png" alt="Ценообразование в админке" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">Дизайнеры: маппинг брендов источников, объединение, переименование и видимость</td>
+    <td align="center">Цены: формула, курсы, поставщики и таблицы тарифов доставки</td>
+  </tr>
+  <tr>
+    <td>
+      <img src="./assets/admin-weight.png" alt="Правила веса в админке" width="100%">
+    </td>
+    <td>
+      <img src="./assets/admin-content.png" alt="Контент и витрина в админке" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">Вес: правила по ключевым словам, отсутствующий вес и пересчёт</td>
+    <td align="center">Контент и витрина: hero, карусель, уведомления, «Обо мне», вопросы и доступ к сайту</td>
   </tr>
 </table>
 
@@ -171,7 +176,7 @@
   <tr>
     <td width="33%"><strong>Дедупликация</strong><br>Оценка кандидатов по дизайнеру, названию, цене, handle и SKU; решения merge/reject, история и отмена; объединённые товары сохраняют происхождение из источников.</td>
     <td width="33%"><strong>Ценообразование</strong><br>Настраиваемая рублёвая формула с обновлением курса Bybit, тарифами поставщиков, порогом/пошлиной/обработкой таможни, комиссией платежки, налогом, наценкой, надбавкой и округлением.</td>
-    <td width="33%"><strong>Эксплуатация</strong><br>Docker Compose dev/prod, деплой Dokploy из `main`, health-check, лимиты памяти, watchdog, шаблоны fail2ban/sshd и проверенные бэкапы.</td>
+    <td width="33%"><strong>Рантайм</strong><br>Docker Compose dev/prod, health-check, лимиты памяти и изоляция сервисов.</td>
   </tr>
 </table>
 
@@ -197,16 +202,14 @@ flowchart LR
 | Backend API | FastAPI, Pydantic, SQLAlchemy, Alembic |
 | Парсер | FastAPI, Python, Node.js, Chromium, Xvfb |
 | Данные и кэш | PostgreSQL 15, Redis 7 |
-| Рантайм | Docker Compose, Dokploy, Traefik, Let's Encrypt |
+| Рантайм | Docker Compose, reverse proxy, TLS |
 | Платежи | Платёжные ссылки Antilopay и проверка callback |
-
-Backend — единственная точка API: оба браузерных клиента общаются только с ним, а парсер получает задачи и runtime-реестр источников через внутренний API с общим токеном. Базой данных владеет backend, миграции Alembic накатываются до старта сервисов. Публичные и админские маршруты разделены; публичная OpenAPI-схема отдаёт только эндпоинты витрины.
 
 Подробности — в [ARCHITECTURE.md](./ARCHITECTURE.md).
 
 ## Модули
 
-Реализация разделена на три приватных репозитория. В публичном root-репозитории остаются compose-топология, документация, шаблоны эксплуатации и ассеты README.
+Реализация разделена на три приватных репозитория. В публичном root-репозитории остаются compose-топология и документация.
 
 <table>
   <tr>
@@ -219,47 +222,22 @@ Backend — единственная точка API: оба браузерных
 Публичный root содержит:
 
 ```text
-docker-compose.yml        production-safe база (использует Dokploy)
+docker-compose.yml        production-safe база
 docker-compose.dev.yml    локальные порты, Adminer и dev-монтирования
 docker-compose.prod.yml   guard обязательных секретов для ручного прода
-docs/                     архитектура, модель данных, API, auth, деплой, эксплуатация
-ops/                      шаблоны watchdog, backup, fail2ban и systemd
-docs/assets/              баннеры README
-docs/readme-assets/       скриншоты продакшена
+docs/                     архитектура, модель данных, API, деплой
+docs/assets/              баннер README и скриншоты продакшена
 LICENSE                   проприетарная лицензия
 ```
 
-## Безопасность и надёжность
+## Живой продукт
 
-- **Авторизация админки** — HMAC-подписанные access/refresh токены в HttpOnly, SameSite=Lax cookies; в продакшене включены Secure cookies.
-- **RBAC** — один экран админки соответствует правам чтения/редактирования; у superadmin все права; редактирование не выдаётся без чтения.
-- **Ограничение частоты** — троттлинг входа через Redis; ошибки Redis логируются и не блокируют вход.
-- **Доступ к сайту** — опциональный пароль витрины со своей HttpOnly cookie.
-- **Медиа** — валидация и лимиты размера загрузок; изображения витрины отдаются через прокси backend с лимитами времени, размера и частоты.
-- **Платежи** — проверка callback Antilopay по настроенному публичному ключу.
-- **Рантайм** — у каждого compose-сервиса есть лимиты памяти и политика перезапуска; health-check покрывает backend, парсер и фронтенды.
-- **Эксплуатация** — watchdog перезапускает backend до перезагрузки хоста; ежедневные бэкапы включают логический дамп и физическую копию тома с контрольными суммами; шаблоны hardening санитизированы для публикации.
-- **Деплой** — Dokploy деплоит только `main`; прод-трафик маршрутизирует Traefik с TLS Let's Encrypt.
+Продукт работает на [antonshell.com](https://antonshell.com). Загляните в каталог, посмотрите подборки и оформите заказ, если захочется.
 
-См. [AUTH.md](./AUTH.md), [DEPLOYMENT.md](./DEPLOYMENT.md) и [OPERATIONS.md](./OPERATIONS.md).
-
-## Деплой
-
-Платформа работает в продакшене на Docker Compose за Dokploy и Traefik:
-
-- Витрина: [antonshell.com](https://antonshell.com)
-- Админ-панель: [admin.antonshell.com](https://admin.antonshell.com)
-
-Базовый `docker-compose.yml` безопасен для прода и не публикует порты наружу. Локальная разработка использует `docker-compose.yml` + `docker-compose.dev.yml`; ручной прод-запуск — `docker-compose.yml` + `docker-compose.prod.yml` с обязательными секретами. Dokploy клонирует публичный root-репозиторий и его приватные сабмодули из ветки `main`.
-
-Перед миграциями данные прода бэкапятся: `pg_dump -Fc`, архивы томов (`postgres_data`, `redis_data`, `backend_uploads`), снимки окружения/compose и SHA-256 контрольные суммы.
-
-См. [DEPLOYMENT.md](./DEPLOYMENT.md) — контракт окружения и процедуру миграции.
+См. [DEPLOYMENT.md](./DEPLOYMENT.md) — локальный запуск и заметки по окружению.
 
 ## Контекст
 
-Это коммерческий проект, выполненный на заказ для бренда **Anton Shell**. Продукт, исходный код и бренд-материалы принадлежат заказчику; публичная витрина опубликована с его разрешения. Авторство разработчика и право демонстрировать работу в портфолио сохраняются.
+Это коммерческий проект, выполненный на заказ для бренда **Anton Shell**. Продукт, исходный код и бренд-материалы принадлежат заказчику. Авторство разработчика и право демонстрировать работу в портфолио сохраняются.
 
-Юридическое имя и контакты заказчика не раскрываются.
-
-Разработчик — [KroJIak](https://github.com/KroJIak).
+Разработчик — [KroJIak](https://github.com/KroJIak)
