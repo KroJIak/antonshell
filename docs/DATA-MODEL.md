@@ -8,12 +8,11 @@ manual presentation, pricing, dedup decisions and showcase configuration.
 
 | Table | Responsibility |
 |-------|----------------|
-| `products` | catalog product: designer, primary listing, gender, availability mode, lifecycle/visibility state, manual weight, weight rule |
+| `products` | catalog product: designer, primary listing, gender, availability mode, lifecycle/visibility state, manual weight, weight rule, presentation overrides and `search_text` |
 | `product_listings` | atomic source product: source, external id, URL/handle, source title/descriptions, raw brand/category, orderability, ingest mode |
 | `product_listing_members` | many-to-many membership of listings in a catalog product |
 | `product_listing_variants` | source variants: title, SKU, price, compare-at price, currency, orderability |
 | `product_listing_images` | source image URLs per listing |
-| `product_presentation` | manual override layer: title, text/HTML description, description visibility |
 | `product_listing_gallery_images` | ordered display image stack per product/listing, source images can be hidden, uploaded assets can be removed |
 | `product_price_overrides` | manual RUB price and optional old RUB price (discount effect) |
 | `product_filter_assignments` | product-to-filter links and pending assignment state |
@@ -21,6 +20,12 @@ manual presentation, pricing, dedup decisions and showcase configuration.
 
 ### Product states
 
+- `products.title_override`, `brand_override_name`, `description_text`,
+  `description_html`, `description_visibility` — manual presentation layer,
+  stored directly on the product.
+- `products.search_text` — generated search document (source listings plus
+  presentation overrides) indexed by a `pg_trgm` GIN index and maintained by
+  database triggers.
 - `products.visibility_status`: `visible` / `hidden` — storefront visibility.
 - `products.availability_mode`: `in_stock` / `by_order` — commercial mode
   (`В наличии` / `Под заказ`).
@@ -97,7 +102,8 @@ and marks input products as `merged`.
 
 - Sync writes only the source layer (`product_listings`, variants, source
   images) and derived catalog links; it never overwrites manual presentation,
-  manual price overrides or display image order.
+  manual price overrides or display image order. Variants and gallery rows are
+  updated in place when the order is unchanged, avoiding delete/reinsert churn.
 - Manual edits update catalog product fields, presentation, overrides, display
   images and filter links through backend services.
 - Source images are hidden, not deleted; uploaded images can be removed from
